@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>沈殿反応実験室</title>
+<style>
+:root{font-family:"Yu Gothic UI","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;color:#25333d;background:#eef2f2;--ink:#203d49;--teal:#176d70;--line:#d8e2e4;--paper:#fff;--muted:#63757d}*{box-sizing:border-box}body{margin:0}button,select{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #d29b42;outline-offset:3px}button:disabled{opacity:.42;cursor:not-allowed}.mast{background:#203d49;color:white;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.mast h1{margin:0;font-size:24px;letter-spacing:.08em}.mast small{color:#cee0e0;letter-spacing:.1em}.modes{display:flex;gap:6px}.modes button{border:1px solid #7a989f;border-radius:7px;background:transparent;color:#fff;padding:8px 15px}.modes button[aria-pressed=true]{background:#fff;color:#203d49;font-weight:bold}main{max-width:1450px;margin:auto;padding:18px;display:grid;grid-template-columns:290px minmax(380px,1fr) 285px;gap:14px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px;min-width:0}.section-title{font-size:16px;letter-spacing:.05em;margin:0 0 4px;display:flex;align-items:center;gap:8px}.eyebrow{font-size:11px;color:var(--muted);letter-spacing:.1em;margin:0 0 12px}.sample-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.reagent-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.item{position:relative;border:1px solid transparent;background:#f5f8f8;padding:5px 1px 6px;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;line-height:1.25}.item:hover{background:#e6eeef;border-color:#9bb4ba}.item.selected{background:#e1efed;border-color:#247f80;box-shadow:inset 0 0 0 1px #247f80}.item svg{height:65px;width:100%;max-width:64px}.sample-grid .item svg{height:54px}.formula{font-size:15px;font-weight:bold;white-space:nowrap}.item .sub{font-size:10px;color:#5e7078;text-align:center;overflow-wrap:anywhere}.bench{background:linear-gradient(#f9fbfb 0%,#f2f7f7 70%,#dfe6e3 70%,#d6ded9 100%);border:1px solid #dce5e5;border-radius:10px;min-height:295px;position:relative;display:flex;align-items:center;justify-content:center;padding:8px 10px 0;overflow:hidden}.bench svg{width:100%;max-width:480px;height:300px;overflow:visible}.bench .hot{cursor:pointer}.bench .hot:hover .hit-outline,.bench .hot:focus .hit-outline{stroke:#b38639;stroke-width:2;stroke-dasharray:5 3}.bench .hot .hit-outline{fill:transparent;stroke:transparent;pointer-events:all}.labhead{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px}.labhead .eyebrow{margin:0}.state-tag{font-size:12px;padding:5px 10px;background:#e5efed;border-radius:20px;color:#27666a;font-weight:bold}.controls{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.controls button,.action{border:1px solid #b3c6ca;border-radius:7px;padding:8px 11px;background:white;font-weight:600;font-size:13px}.controls .primary,.action.primary{background:#176d70;color:white;border-color:#176d70}.controls button:hover:not(:disabled),.action:hover:not(:disabled){filter:brightness(.94)}.selected-line{font-size:13px;margin:12px 0 0;color:#526a72}.observation{background:#f2f7f7;border-left:4px solid #7ba6a5;padding:12px;border-radius:4px;margin-top:12px;min-height:64px;font-size:15px}.details{margin-top:12px;min-height:122px;font-size:13px;line-height:1.65}.details h3{margin:4px 0;font-size:17px}.details .tag{font-size:11px;color:#27666a;letter-spacing:.08em}.details p{margin:5px 0}.log{max-height:310px;overflow:auto;padding:0;list-style:none;margin:8px 0 0}.log li{border-top:1px solid var(--line);padding:9px 0;font-size:13px}.log .eq{font-family:Consolas,"Yu Gothic UI",monospace;font-size:12px;color:#557079;overflow-wrap:anywhere;margin-top:4px}.log time{font-size:10px;color:#819198;margin-right:6px}.tiny{font-size:12px;color:var(--muted);line-height:1.6}.tooltip{position:fixed;z-index:99;max-width:min(310px,calc(100vw - 18px));background:#203d49;color:#fff;padding:11px 13px;border-radius:8px;box-shadow:0 5px 18px #152f3940;pointer-events:none;font-size:13px;line-height:1.55;display:none}.tooltip b{font-size:15px;display:block;color:white;margin-bottom:3px}.tooltip .tip-note{color:#e3e8da}.bottom{grid-column:1/-1}.catalog{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:10px}.entry{border:1px solid var(--line);border-radius:8px;padding:8px;display:flex;align-items:center;gap:8px;background:white;text-align:left}.swatch{width:21px;height:30px;border-radius:5px 5px 9px 9px;border:1px solid #929b9b;flex-shrink:0}.entry small{display:block;color:var(--muted);font-size:10px}.locked{opacity:.46;cursor:default}.right .panel{margin-bottom:14px}.right .panel:last-child{margin-bottom:0}hr{border:0;border-top:1px solid var(--line);margin:15px 0}.mystery{background:#eff5f5;padding:10px;border-radius:8px;margin-top:12px}.mystery select{width:100%;padding:7px;border:1px solid #b3c6ca;border-radius:5px;background:white;margin:6px 0}.mystery p{margin:6px 0;font-size:13px}.foot{max-width:1450px;margin:0 auto 25px;padding:0 18px;color:#597078;font-size:12px;line-height:1.7}.foot a{color:#176d70}.pulse{animation:drop .65s ease-out}.settle{animation:settle 1.1s ease-out}.mist{animation:mist 1.4s ease-out forwards}@keyframes drop{from{transform:translateY(-75px);opacity:0}35%{opacity:1}to{transform:translateY(110px);opacity:0}}@keyframes settle{from{opacity:.05;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}@keyframes mist{0%{opacity:0}25%{opacity:.85}100%{opacity:0;transform:translateY(60px)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.mist,.pulse{display:none}}@media(max-width:1100px){main{grid-template-columns:260px minmax(320px,1fr)}.right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px}.right .panel{margin:0}}@media(max-width:690px){main{display:flex;flex-direction:column;padding:9px;gap:9px}.panel,.right{width:100%}.right{display:flex;flex-direction:column;gap:9px}.mast{padding:12px}.mast h1{font-size:20px}.panel{padding:11px}.sample-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.sample-grid .item svg{height:40px}.sample-grid .formula{font-size:13px}.bench svg{height:260px}.bench{min-height:260px}.controls button{flex:1 1 40%}.reagent-grid .item svg{height:55px}.formula{font-size:14px}.log{max-height:220px}}
+</style></head>
+<body>
+<header class="mast"><div><small>VIRTUAL CHEMISTRY LAB / 高校化学</small><h1>沈殿反応実験室</h1></div><nav class="modes" aria-label="実験モード"><button id="free" aria-pressed="true">自由実験</button><button id="unknown" aria-pressed="false">未知試料</button></nav></header>
+<main>
+<section class="panel"><h2 class="section-title">試料棚</h2><p class="eyebrow">01 / SAMPLE · 水溶液を選ぶ</p><div class="sample-grid" id="samples"></div><div class="mystery" id="mystery" hidden><p id="mysteryPrompt">未知試料の正体を調べよう。</p><button class="action" id="newUnknown">別の未知試料</button><select id="guess" aria-label="試料のイオンを選択"></select><button class="action primary" id="checkGuess">判定する</button><p id="guessResult" aria-live="polite"></p></div><hr><h2 class="section-title">試薬棚</h2><p class="eyebrow">02 / REAGENT · 瓶を選ぶ</p><div class="reagent-grid" id="reagents"></div><p class="tiny">瓶や試験管にカーソルを合わせると説明が出ます。タップでも確認できます。容器の色は実際の外観を模したもので、液色の符号ではありません。</p></section>
+<section class="panel"><div class="labhead"><div><h2 class="section-title">実験台</h2><p class="eyebrow">03 / OBSERVATION</p></div><span class="state-tag" id="stateTag">試料</span></div><div class="bench" id="bench"></div><div class="selected-line" id="selectedLine"></div><div class="controls"><button class="primary" id="few">＋ 少量加える</button><button class="primary" id="excess">＋ 過剰に加える</button><button id="heat">♨ 加熱</button><button id="air">静置・空気酸化</button><button id="filter">ろ過・洗浄</button><button id="fresh">新しい試料に交換</button></div><div class="observation" id="observation" aria-live="polite">試薬を選び、加えてみましょう。</div><p class="tiny">定性反応の模式シミュレーションです。少量・過剰は反応に必要な量を基準とする段階で、実際の濃度・体積は計算していません。</p></section>
+<aside class="right"><section class="panel"><h2 class="section-title">観察ノート</h2><p class="eyebrow">04 / INSPECT · 気になる物質を調べる</p><div id="details" class="details" aria-live="polite"></div></section><section class="panel"><div class="labhead"><h2 class="section-title">実験履歴</h2><button class="action" id="clearLog">消去</button></div><p class="eyebrow">05 / RECORD · 新しい順</p><ul class="log" id="log"></ul></section></aside>
+<section class="panel bottom"><div class="labhead"><div><h2 class="section-title">沈殿物図鑑 <span id="count" class="state-tag"></span></h2><p class="eyebrow">06 / COLLECTION · 自分で見つけた沈殿を記録</p></div><button class="action" id="clearBook">図鑑をリセット</button></div><div id="catalog" class="catalog"></div></section>
+</main>
+<footer class="foot"><details><summary>教材の範囲・参考資料</summary><p>高校化学で代表的な反応を選んだ第1版です。単一の注目イオンを含む試料を扱います。反応は定性的で、濃度、温度、pH、共存イオンによる影響を完全に再現しません。異種試薬の連続添加は一部の確認反応に限り、未対応の組合せは新しい試料で試します。ろ過は沈殿を洗浄・分離する模式操作です。実際の実験手順ではありません。</p><ul><li><a href="https://www.open.edu/openlearncreate/mod/page/view.php?id=191539" target="_blank" rel="noopener">Open University: Chemical tests for cations</a></li><li><a href="https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Supplemental_Modules_(Analytical_Chemistry)/Qualitative_Analysis/Properties_of_Select_Nonmetal_Ions/Halide_Ions_(Cl_Br_I)" target="_blank" rel="noopener">Chemistry LibreTexts: Halide Ions</a></li><li><a href="https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Supplemental_Modules_(Analytical_Chemistry)/Qualitative_Analysis/Characteristic_Reactions_of_Select_Metal_Ions/Characteristic_Reactions_of_Silver_Ions_(Ag)" target="_blank" rel="noopener">Chemistry LibreTexts: Silver Ions</a></li><li><a href="https://www.koyo-h.wakayama-c.ed.jp/img/file111.pdf" target="_blank" rel="noopener">和歌山県立向陽高校：金属イオンの分離と確認</a></li><li><a href="https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_(Inorganic_Chemistry)/Descriptive_Chemistry/Elements_Organized_by_Block/2_p-Block_Elements/Group_14%3A_The_Carbon_Family/1Group_14%3A_General_Chemistry/Chemistry_of_Aqueous_Lead(II)_Ions" target="_blank" rel="noopener">Chemistry LibreTexts: Aqueous Lead(II) Ions</a></li></ul></details></footer><div class="tooltip" id="tip" role="tooltip"></div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const clearColor="#e2edf0";
+const samples={
+ Cu:{f:"Cu²⁺",name:"銅(II)イオン",salt:"硝酸銅(II)",color:"#63b8e6",appearance:"青色",note:"代表的な青色の金属イオン水溶液。"},
+ Fe2:{f:"Fe²⁺",name:"鉄(II)イオン",salt:"硫酸鉄(II)",color:"#b1cba8",appearance:"淡緑色",note:"酸化されると鉄(III)になる。新鮮な水溶液を想定。"},
+ Fe3:{f:"Fe³⁺",name:"鉄(III)イオン",salt:"硝酸鉄(III)",color:"#d5a448",appearance:"黄〜黄褐色",note:"鉄の酸化数が＋3のイオン。"},
+ Al:{f:"Al³⁺",name:"アルミニウムイオン",salt:"硝酸アルミニウム",color:clearColor,appearance:"無色透明",note:"両性水酸化物をつくる。"},
+ Zn:{f:"Zn²⁺",name:"亜鉛イオン",salt:"硝酸亜鉛",color:clearColor,appearance:"無色透明",note:"両性水酸化物やアンミン錯イオンをつくる。"},
+ Ag:{f:"Ag⁺",name:"銀イオン",salt:"硝酸銀",color:clearColor,appearance:"無色透明",note:"ハロゲン化物と難溶性の塩をつくる。"},
+ Pb:{f:"Pb²⁺",name:"鉛(II)イオン",salt:"硝酸鉛(II)",color:clearColor,appearance:"無色透明",note:"難溶性の塩や両性水酸化物をつくる。鉛化合物は有害。"},
+ Ba:{f:"Ba²⁺",name:"バリウムイオン",salt:"硝酸バリウム",color:clearColor,appearance:"無色透明",note:"硫酸イオンと難溶性の塩をつくる。可溶性塩は有害。"},
+ Ca:{f:"Ca²⁺",name:"カルシウムイオン",salt:"硝酸カルシウム",color:clearColor,appearance:"無色透明",note:"炭酸イオンと白色沈殿をつくる。"},
+ Cl:{f:"Cl⁻",name:"塩化物イオン",salt:"塩化ナトリウム",color:clearColor,appearance:"無色透明",note:"ハロゲン化物イオンの一種。"},
+ Br:{f:"Br⁻",name:"臭化物イオン",salt:"臭化ナトリウム",color:clearColor,appearance:"無色透明",note:"ハロゲン化物イオンの一種。"},
+ I:{f:"I⁻",name:"ヨウ化物イオン",salt:"ヨウ化ナトリウム",color:clearColor,appearance:"無色透明",note:"ハロゲン化物イオンの一種。"},
+ SO4:{f:"SO₄²⁻",name:"硫酸イオン",salt:"硫酸ナトリウム",color:clearColor,appearance:"無色透明",note:"硫酸の陰イオン。"}
+};
+const reagents={
+ OH:{f:"NaOH",name:"水酸化ナトリウム水溶液",short:"水酸化Na",note:"無色透明。強塩基。固体は白色で吸湿性がある。腐食性。"},
+ NH:{f:"NH₃",name:"アンモニア水",short:"アンモニア水",note:"無色透明。弱塩基。特有の刺激臭。直接嗅がない。濃アンモニア水との区別に注意。"},
+ HCl:{f:"HCl",name:"希塩酸",short:"希塩酸",note:"無色透明。強酸。濃塩酸は湿った空気中で白煙を生じるが、この瓶は希塩酸。"},
+ HNO:{f:"HNO₃",name:"希硝酸",short:"希硝酸",note:"通常は無色透明。強酸。濃硝酸は酸化力が強い。"},
+ SO:{f:"H₂SO₄",name:"希硫酸",short:"希硫酸",note:"無色透明。酸性。濃硫酸は脱水作用が強い。"},
+ KI:{f:"KI",name:"ヨウ化カリウム水溶液",short:"ヨウ化K",note:"新鮮な水溶液は無色透明。固体は白色。"},
+ Ag:{f:"AgNO₃",name:"硝酸銀水溶液",short:"硝酸銀",note:"無色透明。光による変質を抑えるため褐色瓶に入れることがある。",amber:true},
+ Ba:{f:"BaCl₂",name:"塩化バリウム水溶液",short:"塩化Ba",note:"無色透明。水に溶けるバリウム塩は有害。"},
+ CO:{f:"Na₂CO₃",name:"炭酸ナトリウム水溶液",short:"炭酸Na",note:"無色透明。アルカリ性を示す。固体は白色。"}
+};
+const solids={
+ CuOH:["Cu(OH)₂","水酸化銅(II)","#72bde5","青白色","酸や過剰のアンモニア水で溶解する。加熱すると黒色の酸化銅(II)になる。"],
+ Fe2OH:["Fe(OH)₂","水酸化鉄(II)","#a4bda1","緑白色〜淡緑色","空気中で酸化され、赤褐色の鉄(III)水酸化物になる。"],
+ Fe3OH:["Fe(OH)₃","水酸化鉄(III)","#a35437","赤褐色","過剰の水酸化ナトリウムやアンモニア水に溶けにくい。"],
+ AlOH:["Al(OH)₃","水酸化アルミニウム","#f5f5ed","白色","両性水酸化物。過剰の水酸化ナトリウムで溶解、アンモニア水では残る。"],
+ ZnOH:["Zn(OH)₂","水酸化亜鉛","#f4f4ee","白色","過剰の水酸化ナトリウム、アンモニア水のどちらでも溶解する。"],
+ PbOH:["Pb(OH)₂","水酸化鉛(II)","#f4f4ee","白色","両性水酸化物。過剰の水酸化ナトリウムで溶解する。"],
+ AgO:["Ag₂O","酸化銀(I)","#654333","褐色","水酸化銀は不安定で酸化銀となる。過剰のアンモニア水で溶解する。"],
+ AgCl:["AgCl","塩化銀","#f6f6ef","白色","アンモニア水に溶け、無色のジアンミン銀(I)イオンになる。感光性。"],
+ AgBr:["AgBr","臭化銀","#e7dbb3","淡黄色","濃アンモニア水で溶解しうる。感光性。ここで扱うアンモニア水では難溶。"],
+ AgI:["AgI","ヨウ化銀","#ebd35a","黄色","アンモニア水に難溶。感光性。"],
+ PbCl:["PbCl₂","塩化鉛(II)","#f5f5ee","白色","冷水に難溶、熱水で溶解度が増す。"],
+ PbI:["PbI₂","ヨウ化鉛(II)","#f2c52d","黄色","冷水に難溶、熱水で溶解度が増す。冷却で黄色の結晶が析出しうる。"],
+ PbSO:["PbSO₄","硫酸鉛(II)","#f5f5ed","白色","水に難溶。"],
+ BaSO:["BaSO₄","硫酸バリウム","#f6f6f0","白色","水や希酸に難溶。硫酸イオンの検出に用いる。"],
+ CaCO:["CaCO₃","炭酸カルシウム","#f5f5ed","白色","酸と反応し二酸化炭素を発生する。"],
+ BaCO:["BaCO₃","炭酸バリウム","#f5f5ed","白色","酸と反応し二酸化炭素を発生する。"],
+ CuO:["CuO","酸化銅(II)","#343434","黒色","水に難溶、酸と反応して銅(II)イオンとなる。"]
+};
+const complexes={
+ CuNH:["[Cu(NH₃)₄]²⁺","テトラアンミン銅(II)イオン","#2748b8","深青色","銅(II)のアンミン錯イオン。水分子の配位は簡略表記。"],
+ ZnNH:["[Zn(NH₃)₄]²⁺","テトラアンミン亜鉛(II)イオン",clearColor,"無色透明","亜鉛のアンミン錯イオン。"],
+ AgNH:["[Ag(NH₃)₂]⁺","ジアンミン銀(I)イオン",clearColor,"無色透明","銀のアンミン錯イオン。"],
+ AlOH4:["[Al(OH)₄]⁻","テトラヒドロキシドアルミン酸イオン",clearColor,"無色透明","水酸化アルミニウムが過剰のOH⁻で溶解した状態。"],
+ ZnOH4:["[Zn(OH)₄]²⁻","テトラヒドロキシド亜鉛(II)酸イオン",clearColor,"無色透明","水酸化亜鉛が過剰のOH⁻で溶解した状態。"],
+ PbOH4:["[Pb(OH)₄]²⁻","ヒドロキシド鉛(II)錯イオン",clearColor,"無色透明","水酸化鉛(II)が過剰の塩基で溶解した状態の代表的な表記。"]
+};
+const rules={};
+function rule(s,r,p,eq){rules[s+"|"+r]={p,eq}}
+for(const [s,z,p] of [["Cu",2,"CuOH"],["Fe2",2,"Fe2OH"],["Fe3",3,"Fe3OH"],["Al",3,"AlOH"],["Zn",2,"ZnOH"],["Pb",2,"PbOH"]]){
+ const n=z===3?"3":"2";rule(s,"OH",p,samples[s].f+" + "+n+"OH⁻ → "+solids[p][0]+"↓");
+ if(s!=="Pb")rule(s,"NH",p,samples[s].f+" + "+n+"NH₃ + "+n+"H₂O → "+solids[p][0]+"↓ + "+n+"NH₄⁺");
+}
+rule("Ag","OH","AgO","2Ag⁺ + 2OH⁻ → Ag₂O↓ + H₂O");
+rule("Ag","NH","AgO","2Ag⁺ + 2NH₃ + H₂O → Ag₂O↓ + 2NH₄⁺");
+rule("Ag","HCl","AgCl","Ag⁺ + Cl⁻ → AgCl↓");
+rule("Ag","Ba","AgCl","Ag⁺ + Cl⁻ → AgCl↓");
+rule("Ag","KI","AgI","Ag⁺ + I⁻ → AgI↓");
+rule("Pb","HCl","PbCl","Pb²⁺ + 2Cl⁻ → PbCl₂↓");
+rule("Pb","KI","PbI","Pb²⁺ + 2I⁻ → PbI₂↓");
+rule("Pb","SO","PbSO","Pb²⁺ + SO₄²⁻ → PbSO₄↓");
+rule("Ba","SO","BaSO","Ba²⁺ + SO₄²⁻ → BaSO₄↓");
+rule("Ba","CO","BaCO","Ba²⁺ + CO₃²⁻ → BaCO₃↓");
+rule("Ca","CO","CaCO","Ca²⁺ + CO₃²⁻ → CaCO₃↓");
+for(const [s,p] of [["Cl","AgCl"],["Br","AgBr"],["I","AgI"]])rule(s,"Ag",p,"Ag⁺ + "+samples[s].f+" → "+solids[p][0]+"↓");
+rule("SO4","Ba","BaSO","Ba²⁺ + SO₄²⁻ → BaSO₄↓");
+const dissolves={
+ "CuOH|NH":["CuNH","Cu(OH)₂ + 4NH₃ → [Cu(NH₃)₄]²⁺ + 2OH⁻"],
+ "ZnOH|NH":["ZnNH","Zn(OH)₂ + 4NH₃ → [Zn(NH₃)₄]²⁺ + 2OH⁻"],
+ "AgO|NH":["AgNH","Ag₂O + 4NH₃ + H₂O → 2[Ag(NH₃)₂]⁺ + 2OH⁻"],
+ "AgCl|NH":["AgNH","AgCl + 2NH₃ → [Ag(NH₃)₂]⁺ + Cl⁻"],
+ "AlOH|OH":["AlOH4","Al(OH)₃ + OH⁻ → [Al(OH)₄]⁻"],
+ "ZnOH|OH":["ZnOH4","Zn(OH)₂ + 2OH⁻ → [Zn(OH)₄]²⁻"],
+ "PbOH|OH":["PbOH4","Pb(OH)₂ + 2OH⁻ → [Pb(OH)₄]²⁻"]
+};
+const noReaction=new Set();
+function no(s,rs){for(const r of rs.split(" "))noReaction.add(s+"|"+r)}
+for(const s of ["Cu","Fe2","Fe3","Al","Zn","Ba","Ca"])no(s,"HCl");
+for(const s of ["Cu","Fe3","Al","Zn","Ba","Ca","Ag","Pb"])no(s,"HNO");
+no("Ba","OH NH KI");no("Ca","NH KI");no("Cl","HCl HNO SO KI Ba");no("Br","HCl KI Ba");no("I","HCl KI Ba");no("SO4","HCl OH NH KI");
+const mysteryChoices=["Cu","Fe2","Fe3","Al","Zn","Ag","Ba"];
+let mysterySample=null;
+let mode="free",sample="Cu",reagent="OH",phase="ion",product=null,added=null,amount=null,filtered=false,revealed=false,history=[],book=new Set(),effect="",gas=false;
+try{const raw=JSON.parse(localStorage.getItem("precipitationLabBookV1")||"[]");book=new Set(raw.filter(x=>Object.hasOwn(solids,x)))}catch(e){}
+const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hidden=()=>mode==="unknown"&&!revealed;
+function info(type,id){
+ if(type==="sample"){const s=samples[id];return hidden()?["未知試料","水溶液","外観："+s.appearance+"。正体は実験で確認してください。"]:[s.name+"（"+s.f+"）","試料 / "+s.salt+"水溶液","外観："+s.appearance+"。"+s.note]}
+ if(type==="reagent"){const r=reagents[id];return [r.name+"（"+r.f+"）","試薬",r.note]}
+ if(type==="solid"){const s=solids[id];return hidden()?["未知の沈殿","固体","外観："+s[3]+"の沈殿。"]:[s[1]+"（"+s[0]+"）","沈殿物",s[3]+"の沈殿。"+s[4]]}
+ if(type==="complex"){const c=complexes[id];return hidden()?["反応後の溶液","水溶液","外観："+c[3]+"。沈殿は溶解した。"]:[c[1]+"（"+c[0]+"）","溶存錯イオン","外観："+c[3]+"。"+c[4]]}
+ if(type==="gas")return hidden()?["発生した気体","気体","無色の気体。"] :["二酸化炭素（CO₂）","気体","無色の気体。炭酸塩と酸の反応で発生。"];
+ if(type==="wash")return ["洗浄後の液体","水溶液","沈殿とともに描いた洗浄水。ろ液とは別にしています。"];
+ if(type==="liquid"){const counter=["Cl","Br","I","SO4"].includes(sample)?"Na⁺":sample==="Fe2"?"SO₄²⁻":"NO₃⁻";const spectator={OH:"Na⁺",NH:"NH₄⁺",HCl:"H⁺",HNO:"NO₃⁻",SO:"H⁺",KI:"K⁺",Ag:"NO₃⁻",Ba:"Cl⁻",CO:"Na⁺"}[added];return ["上澄み液・ろ液","水溶液",hidden()?"外観：無色透明。":"外観：無色透明（反応が十分進んだ模式状態）。含まれうる対イオン等："+[...new Set([counter,spectator].filter(Boolean))].join("、")+"。未反応のイオンや過剰試薬も残り得ます。残留量は未計算。"];}
+ return ["実験台","操作","試薬を選び、添加してみましょう。"];
+}
+function showInfo(type,id){const [title,tag,note]=info(type,id);$("details").innerHTML="<div class=tag>"+escapeHTML(tag)+"</div><h3>"+escapeHTML(title)+"</h3><p>"+escapeHTML(note)+"</p>"}
+function tubeIcon(color){return '<svg viewBox="0 0 50 85" aria-hidden="true"><path d="M12 7V63Q12 79 25 79Q38 79 38 63V7" fill="#edf6f8" fill-opacity=".54" stroke="#9aafb7" stroke-width="1.5"/><path d="M14 33Q25 36 36 33V62Q36 77 25 77Q14 77 14 62Z" fill="'+color+'" fill-opacity=".8"/><path d="M17 13V63" stroke="white" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="25" cy="7" rx="13" ry="3" fill="none" stroke="#9aafb7" stroke-width="1.5"/></svg>'}
+function bottle(r){let glass=r.amber?"#8b5635":"#e4edf0",liq=r.amber?"#744326":"#dce8ea",stroke=r.amber?"#745236":"#9caeb5";return '<svg viewBox="0 0 78 91" aria-hidden="true"><rect x="25" y="4" width="28" height="15" rx="3" fill="#4e5658"/><path d="M29 7v9m5-9v9m5-9v9m5-9v9m5-9v9" stroke="#727a7c"/><path d="M28 19v8Q10 34 10 46v34q0 7 7 7h44q7 0 7-7V46Q68 34 50 27v-8Z" fill="'+glass+'" stroke="'+stroke+'" stroke-width="1.5"/><path d="M13 47H65V80Q65 84 60 84H18Q13 84 13 80Z" fill="'+liq+'"/><path d="M15 41v7m0 24v8" stroke="white" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/><rect x="11" y="47" width="56" height="24" rx="1" fill="#fffdf5" stroke="#b7b7aa"/><text x="39" y="63" text-anchor="middle" font-size="11" font-weight="bold" fill="#344349">'+r.f+'</text></svg>'}
+function drawShelves(){
+ $("samples").innerHTML=mode==="free"?Object.entries(samples).map(([id,s])=>'<button class="item '+(id===sample?"selected":"")+'" data-type="sample" data-id="'+id+'" aria-label="'+s.name+'" aria-pressed="'+(id===sample)+'">'+tubeIcon(s.color)+'<div class=formula>'+s.f+'</div><div class=sub>'+s.name.replace("イオン","")+'</div></button>').join(""):'<button class="item selected" data-type="sample" data-id="'+sample+'" aria-label="未知試料">'+tubeIcon(samples[sample].color)+'<span class=formula>?</span><span class=sub>未知試料</span></button>';
+ $("reagents").innerHTML=Object.entries(reagents).map(([id,r])=>'<button class="item '+(id===reagent?"selected":"")+'" data-type="reagent" data-id="'+id+'" aria-label="'+r.name+'" aria-pressed="'+(id===reagent)+'">'+bottle(r)+'<div class="sub">'+r.short+'</div></button>').join("");
+ $("selectedLine").textContent="選択中の試薬："+reagents[reagent].f+" ／ "+reagents[reagent].name;
+ $("mystery").hidden=mode!=="unknown";$("free").setAttribute("aria-pressed",mode==="free");$("unknown").setAttribute("aria-pressed",mode==="unknown");
+}
+function tube(x,liquid,solid,label,liquidType,liquidId,solidId,animated,washed=false){
+ const id="clip"+x, y=washed?140:82;let particle="";
+ if(solid&&animated){for(let i=0;i<32;i++){particle+='<circle cx="'+(x+12+(i*17%62))+'" cy="'+(y+6+(i*19%64))+'" r="'+(2+i%3)+'" fill="'+solid+'" stroke="#7b8e93" stroke-opacity=".16"/>'}}
+ const name=escapeHTML(label);
+ return '<defs><clipPath id="'+id+'"><path d="M'+(x+4)+' 23V221Q'+(x+4)+' 263 '+(x+43)+' 263Q'+(x+82)+' 263 '+(x+82)+' 221V23Z"/></clipPath></defs>'+
+ '<path d="M'+x+' 23V222Q'+x+' 267 '+(x+43)+' 267Q'+(x+86)+' 267 '+(x+86)+' 222V23" fill="#eaf4f7" fill-opacity=".39" stroke="#8ca4ad" stroke-width="2.2"/>'+
+ '<g clip-path="url(#'+id+')"><path d="M'+(x+3)+' '+y+'Q'+(x+43)+' '+(y+8)+' '+(x+83)+' '+y+'V269H'+(x+3)+'Z" fill="'+liquid+'" fill-opacity="'+(washed?.52:.78)+'"/><ellipse cx="'+(x+43)+'" cy="'+y+'" rx="39" ry="5" fill="'+liquid+'" opacity=".8"/>'+
+ (solid?'<g class="'+(animated?"settle":"")+'"><path d="M'+(x+4)+' 222 Q'+(x+18)+' 208 '+(x+30)+' 220T'+(x+55)+' 218 T'+(x+82)+' 220 V270 H'+(x+4)+'Z" fill="'+solid+'" stroke="#879da5" stroke-opacity=".5"/></g>':"")+
+ (particle?'<g class="mist">'+particle+'</g>':"")+
+ (effect==="drop"&&animated?'<path class="pulse" d="M'+(x+43)+' 1q-10 14 0 21q10-7 0-21Z" fill="#9fbfc8"/>':"")+
+ '<path d="M'+(x+10)+' 36V217" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="4" stroke-linecap="round"/></g><ellipse cx="'+(x+43)+'" cy="23" rx="43" ry="7" fill="none" stroke="#8ca4ad" stroke-width="2"/>'+
+ '<g class="hot" tabindex="0" role="button" aria-label="液体の情報" data-type="'+liquidType+'" data-id="'+(liquidId||"")+'"><rect class="hit-outline" x="'+(x+3)+'" y="'+(y-4)+'" width="80" height="'+(solid?218-y:260-y)+'" rx="7"/></g>'+
+ (solid?'<g class="hot" tabindex="0" role="button" aria-label="沈殿物の情報" data-type="solid" data-id="'+solidId+'"><rect class="hit-outline" x="'+(x+5)+'" y="218" width="76" height="47" rx="23"/></g>':"")+
+ '<text x="'+(x+43)+'" y="291" text-anchor="middle" font-size="13" fill="#36515a" font-weight="600">'+name+'</text>';
+}
+function drawBench(){
+ let body='<ellipse cx="210" cy="267" rx="155" ry="8" fill="#536a6b" opacity=".09"/>',s=samples[sample];
+ if(filtered&&phase==="solid"){body+=tube(75,clearColor,solids[product][2],"洗浄した沈殿","wash",null,product,false,true);body+=tube(258,clearColor,null,"ろ液（観察用）","liquid",null,null,false);}
+ else {let col=phase==="ion"?s.color:phase==="complex"?complexes[product][2]:clearColor;
+ body+=tube(167,col,phase==="solid"?solids[product][2]:null,hidden()?"未知試料":phase==="solid"?"反応後":phase==="complex"?"錯イオン水溶液":s.f+" 水溶液",phase==="ion"?"sample":phase==="complex"?"complex":"liquid",phase==="ion"?sample:product,product,!!effect);
+ if(gas){body+='<g class="hot" tabindex="0" role="button" aria-label="発生気体" data-type="gas" data-id=""><rect class="hit-outline" x="190" y="32" width="39" height="90" rx="6"/><circle cx="203" cy="55" r="5" fill="none" stroke="#71919e"/><circle cx="215" cy="83" r="7" fill="none" stroke="#71919e"/><circle cx="199" cy="102" r="3" fill="none" stroke="#71919e"/></g>'}
+ if(effect==="heat"){body+='<path d="M210 266q-24-12-8-35q1 13 7 15q14-17 7-27q26 30-6 47" fill="#e6a451" opacity=".75"/>'}
+ }
+ $("bench").innerHTML='<svg viewBox="0 0 420 304" aria-label="実験中の試験管">'+body+'</svg>';
+ $("stateTag").textContent=phase==="solid"?(filtered?"ろ過・洗浄済み":"沈殿あり"):phase==="complex"?"再溶解":"水溶液";
+ $("filter").disabled=phase!=="solid"||filtered;
+ $("heat").disabled=!(phase==="solid"&&product==="CuOH");
+ $("air").disabled=!(phase==="solid"&&product==="Fe2OH");
+ effect="";
+}
+function log(message,eq=""){history.unshift({message,eq: hidden()?"":eq, time:new Date().toLocaleTimeString("ja-JP",{hour:"2-digit",minute:"2-digit"})});if(history.length>100)history.pop();$("observation").textContent=message;drawLog()}
+function drawLog(){$("log").innerHTML=history.length?history.map(h=>'<li><time>'+h.time+'</time>'+escapeHTML(h.message)+(h.eq?'<div class=eq>'+escapeHTML(h.eq)+'</div>':"")+'</li>').join(""):'<li class=tiny>実験結果がここに記録されます。</li>'}
+function drawBook(){$("count").textContent=book.size+" / "+Object.keys(solids).length;$("catalog").innerHTML=Object.entries(solids).map(([id,s])=>book.has(id)?'<button class="entry" data-type="solid" data-id="'+id+'"><span class=swatch style="background:'+s[2]+'"></span><span><b>'+s[0]+'</b><small>'+s[3]+'</small></span></button>':'<div class="entry locked"><span class=swatch style="background:#e4e8e8"></span><span>未発見<small>？</small></span></div>').join("")}
+function discover(id){if(!hidden()){book.add(id);try{localStorage.setItem("precipitationLabBookV1",JSON.stringify([...book]))}catch(e){}drawBook()}}
+function refresh(){drawShelves();drawBench();drawBook()}
+function fresh(id=mode==="unknown"?mysterySample:sample){sample=id;phase="ion";product=null;added=null;amount=null;filtered=false;gas=false;effect="";refresh();showInfo("sample",sample);log((hidden()?"未知試料":samples[sample].f)+" の新しい試料を用意しました。")}
+function solidMessage(p){return solids[p][3]+"の沈殿が生成しました。"}
+function unsupported(){log("この組合せ・条件は第1版では未収録です。新しい試料で別の試薬を試してください。")}
+function dissolve(p,r){const [c,eq]=dissolves[p+"|"+r];phase="complex";product=c;filtered=false;amount="excess";added=r;effect="drop";log("沈殿が溶解し、"+complexes[c][3]+"の溶液になりました。",eq)}
+function add(level){
+ const r=reagent,s=sample;gas=false;
+ if(level==="excess"&&r==="KI"&&["Ag","Pb"].includes(s)){log("大過剰のヨウ化物イオンでは錯形成の影響があります。この組合せは少量添加のみ収録しています。");return;}
+ if(phase==="ion"&&!added){
+  const test=rules[s+"|"+r];if(!test&&!noReaction.has(s+"|"+r)){unsupported();return}
+  added=r;amount=level;effect="drop";
+  if(test){phase="solid";product=test.p;discover(product);log(solidMessage(product),test.eq);
+   if(level==="excess"){if(dissolves[product+"|"+r])dissolve(product,r);else log("過剰に加えても、"+solids[product][3]+"の沈殿が残りました。")}
+  }else log("目立った沈殿は生じませんでした。");
+ }else if(phase==="solid"){
+  const p=product, key=p+"|"+r;
+  if(r==="HNO"&&filtered&&["CuOH","Fe2OH","Fe3OH","AlOH","ZnOH","PbOH","AgO","CuO","CaCO","BaCO"].includes(p)){
+   const map={CuOH:"Cu",Fe2OH:"Fe2",Fe3OH:"Fe3",AlOH:"Al",ZnOH:"Zn",PbOH:"Pb",AgO:"Ag",CuO:"Cu",CaCO:"Ca",BaCO:"Ba"};const k=map[p],f=samples[k].f;
+   // nitric acid on Fe(II) is oxidizing; do not model that conversion
+   if(p==="Fe2OH"){unsupported();return}
+   let eq=p==="AgO"?"Ag₂O + 2H⁺ → 2Ag⁺ + H₂O":p==="CuO"?"CuO + 2H⁺ → Cu²⁺ + H₂O":p.endsWith("CO")?solids[p][0]+" + 2H⁺ → "+f+" + CO₂↑ + H₂O":solids[p][0]+" + "+(["Fe3OH","AlOH"].includes(p)?"3":"2")+"H⁺ → "+f+" + "+(["Fe3OH","AlOH"].includes(p)?"3":"2")+"H₂O";
+   if(level!=="excess"){log("酸の量によって部分的に溶解します。このモデルでは完全溶解を観察するため過剰添加を選びます。");return;}
+   gas=p.endsWith("CO");sample=k;phase="ion";product=null;filtered=false;added=r;amount=level;effect="drop";log(gas?"沈殿が溶け、無色の気体が発生しました。":"沈殿が溶け、"+samples[k].appearance+"の溶液になりました。",eq);
+  }else if(r==="HNO"&&filtered&&["AgCl","AgBr","AgI","BaSO","PbSO"].includes(p)){log("希硝酸を加えても沈殿が残りました。")}
+  else if(dissolves[key]&&(r===added||filtered)){if(level==="excess")dissolve(p,r);else log("少量の添加では沈殿が残ります。過剰添加で変化を確認してください。")}
+  else if(r==="NH"&&filtered&&["AgBr","AgI","AlOH","Fe2OH","Fe3OH"].includes(p)){log("通常のアンモニア水では沈殿が残りました。")}
+  else if(r===added&&!filtered){log("さらに加えても沈殿が残りました。")}
+  else {unsupported();return}
+ }else if(r===added){log("さらに加えても、このモデルでは目立った変化はありません。")}
+ else{unsupported();return}
+ drawBench();showInfo(phase==="solid"?"solid":phase==="complex"?"complex":"sample",phase==="ion"?sample:product);
+}
+function heat(){if(phase!=="solid"||product!=="CuOH")return;product="CuO";discover(product);effect="heat";log("加熱すると青白色の沈殿が黒色になりました。","Cu(OH)₂ → CuO + H₂O");drawBench();showInfo("solid",product)}
+function air(){if(phase!=="solid"||product!=="Fe2OH")return;product="Fe3OH";discover(product);log("空気中の酸素で酸化され、赤褐色に変化しました。","4Fe(OH)₂ + O₂ + 2H₂O → 4Fe(OH)₃");drawBench();showInfo("solid",product)}
+function filter(){if(phase!=="solid"||filtered)return;filtered=true;log("沈殿をろ過して洗浄し、ろ液と分けました。次の添加操作は洗浄した沈殿に対して行います。");drawBench();showInfo("solid",product)}
+function newMystery(){revealed=false;let options=mysteryChoices.filter(x=>x!==sample);sample=options[Math.floor(Math.random()*options.length)];mysterySample=sample;$("guessResult").textContent="";$("guess").value="";fresh(sample)}
+function setMode(m){if(mode===m)return;hideTip();mode=m;revealed=false;if(m==="unknown")newMystery();else fresh("Cu")}
+function checkGuess(){const value=$("guess").value;if(!value){$("guessResult").textContent="イオンを選択してください。";return}if(value!==mysterySample){$("guessResult").textContent="まだ違います。新しい試料で別の反応も観察しましょう。";return}revealed=true;$("guessResult").textContent="正解！ "+samples[mysterySample].name+"（"+samples[mysterySample].f+"）です。";if(phase==="solid")discover(product);refresh();showInfo("sample",sample);log("未知試料の正体を確認："+samples[mysterySample].f)}
+function hideTip(){$("tip").style.display="none"}
+function showTip(el){let [title,tag,note]=info(el.dataset.type,el.dataset.id);const t=$("tip");t.innerHTML="<b>"+escapeHTML(title)+"</b><span class=tip-note>"+escapeHTML(tag)+"</span><div>"+escapeHTML(note)+"</div>";t.style.display="block";const b=el.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight;let x=Math.min(innerWidth-w-8,Math.max(8,b.left+b.width/2-w/2));let y=b.bottom+8;if(y+h>innerHeight-8)y=Math.max(8,b.top-h-8);t.style.left=x+"px";t.style.top=y+"px"}
+document.addEventListener("pointerover",e=>{if(e.pointerType==="touch")return;const el=e.target.closest("[data-type]");if(el&&!el.contains(e.relatedTarget))showTip(el)});
+document.addEventListener("pointerout",e=>{const el=e.target.closest("[data-type]");if(el&&!el.contains(e.relatedTarget))hideTip()});
+document.addEventListener("focusin",e=>{const el=e.target.closest("[data-type]");if(el)showTip(el)});
+document.addEventListener("focusout",hideTip);window.addEventListener("scroll",hideTip,true);window.addEventListener("resize",hideTip);
+document.addEventListener("click",e=>{const el=e.target.closest("[data-type]");if(!el)return;hideTip();const {type,id}=el.dataset;if(type==="sample"&&el.closest("#samples")&&mode==="free"&&sample!==id){fresh(id);return}if(type==="reagent"){reagent=id;drawShelves()}showInfo(type,id)});
+document.addEventListener("keydown",e=>{const el=e.target.closest("g[data-type]");if(el&&(e.key==="Enter"||e.key===" ")){e.preventDefault();hideTip();showInfo(el.dataset.type,el.dataset.id)}if(e.key==="Escape")hideTip()});
+$("few").onclick=()=>add("few");$("excess").onclick=()=>add("excess");$("heat").onclick=heat;$("air").onclick=air;$("filter").onclick=filter;$("fresh").onclick=()=>fresh();$("free").onclick=()=>setMode("free");$("unknown").onclick=()=>setMode("unknown");$("newUnknown").onclick=newMystery;$("checkGuess").onclick=checkGuess;$("clearLog").onclick=()=>{history=[];drawLog()};$("clearBook").onclick=()=>{if(confirm("発見済みの沈殿物図鑑をリセットしますか？")){book.clear();try{localStorage.removeItem("precipitationLabBookV1")}catch(e){}drawBook()}};
+$("guess").innerHTML='<option value="">イオンを選ぶ</option>'+mysteryChoices.map(x=>'<option value="'+x+'">'+samples[x].f+'　'+samples[x].name+'</option>').join("");
+fresh();
+</script></body></html>
